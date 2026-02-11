@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Recommend from "./pages/Recommend";
+import RestaurantList from "./components/RestaurantList";
+import Hotel from "./pages/Hotel";
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    const [page, setPage] = useState("home");
 
-export default App;
+    // Sample restaurant data
+    const restaurants = [{
+            name: "The Spice House",
+            cuisine: "Indian",
+            rating: 4.5,
+            photo: "https://via.placeholder.com/200"
+        },
+        {
+            name: "Pasta Palace",
+            cuisine: "Italian",
+            rating: 4.2,
+            photo: "https://via.placeholder.com/200"
+        },
+        {
+            name: "Sushi World",
+            cuisine: "Japanese",
+            rating: 4.8,
+            photo: "https://via.placeholder.com/200"
+        },
+    ];
+
+    return ( <
+        div >
+        <
+        Navbar setPage = { setPage }
+        />
+
+        { page === "home" && < Home / > } { page === "recommend" && < Recommend / > } { page === "hotel" && < Hotel / > } {
+            page === "restaurant" && < RestaurantList restaurants = { restaurants }
+            />} < /
+            div >
+        );
+    }
+
+    export default App;
